@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze Solver - Visual Pathfinding</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧩 Maze Solver</h1>
+            <p class="subtitle">Visual Pathfinding with BFS, DFS, and A* Algorithms</p>
+        </header>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h2>Maze Configuration</h2>
+                    <div class="input-group">
+                        <label for="rows">Rows:</label>
+                        <input type="number" id="rows" min="5" max="50" value="15">
+                    </div>
+                    <div class="input-group">
+                        <label for="cols">Columns:</label>
+                        <input type="number" id="cols" min="5" max="50" value="15">
+                    </div>
+                    <div class="button-group">
+                        <button id="generateBtn" class="btn btn-primary">Generate Sample Maze</button>
+                        <button id="clearBtn" class="btn btn-secondary">Clear Maze</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Start & Goal</h2>
+                    <div class="input-group">
+                        <label for="startRow">Start Row:</label>
+                        <input type="number" id="startRow" min="0" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="startCol">Start Col:</label>
+                        <input type="number" id="startCol" min="0" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="goalRow">Goal Row:</label>
+                        <input type="number" id="goalRow" min="0" value="14">
+                    </div>
+                    <div class="input-group">
+                        <label for="goalCol">Goal Col:</label>
+                        <input type="number" id="goalCol" min="0" value="14">
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Algorithms</h2>
+                    <div class="algorithm-buttons">
+                        <button class="btn btn-algo" data-algo="bfs">BFS</button>
+                        <button class="btn btn-algo" data-algo="dfs">DFS</button>
+                        <button class="btn btn-algo" data-algo="astar">A*</button>
+                        <button class="btn btn-algo" data-algo="compare">Compare All</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Instructions</h2>
+                    <ul class="instructions">
+                        <li>Click cells to toggle walls</li>
+                        <li>Set start/goal positions manually</li>
+                        <li>Choose an algorithm to solve</li>
+                        <li>View performance metrics below</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="maze-container">
+                <div id="mazeGrid" class="maze-grid"></div>
+                <div id="status" class="status"></div>
+            </div>
+        </div>
+
+        <div id="results" class="results-panel"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
